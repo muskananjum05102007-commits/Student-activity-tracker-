@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Student Activity Tracker</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            margin: 0;
+
+            background-color: #f4f6f9;
+
+        }
+
+        header {
+
+            background-color: #34495e;
+
+            color: white;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+        nav {
+
+            background-color: #2c3e50;
+
+            text-align: center;
+
+            padding: 10px;
+
+        }
+
+        nav button {
+
+            background-color: #ecf0f1;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            margin: 5px;
+
+            cursor: pointer;
+
+            border-radius: 5px;
+
+        }
+
+        section {
+
+            padding: 20px;
+
+            display: none;
+
+        }
+
+        .active {
+
+            display: block;
+
+        }
+
+        .activity-card {
+
+            background-color: white;
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            border-radius: 8px;
+
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+
+        }
+
+        .completed {
+
+            background-color: #d4edda;
+
+        }
+
+        button.complete-btn {
+
+            background-color: #27ae60;
+
+            color: white;
+
+            border: none;
+
+            padding: 5px 10px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+        }
+
+        .progress-box {
+
+            background-color: white;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+
+            font-size: 18px;
+
+            text-align: center;
+
+        }
+
+        @media (max-width: 600px) {
+
+            nav button {
+
+                width: 100%;
+
+                margin: 5px 0;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Student Activity Tracker</h1>
+
+    <p>Track your daily learning progress easily</p>
+
+</header>
+
+<nav>
+
+    <button onclick="showSection('home')">Home</button>
+
+    <button onclick="showSection('activities')">Activities</button>
+
+    <button onclick="showSection('progress')">Progress</button>
+
+</nav>
+
+<section id="home" class="active">
+
+    <h2>Welcome!</h2>
+
+    <p>This application helps you track your daily learning activities and monitor your progress.</p>
+
+</section>
+
+<section id="activities">
+
+    <h2>Activity List</h2>
+
+    <div id="activityContainer"></div>
+
+</section>
+
+<section id="progress">
+
+    <h2>Progress Summary</h2>
+
+    <div class="progress-box" id="progressText">
+
+        0 out of 0 activities completed
+
+    </div>
+
+</section>
+
+<script>
+
+    const activities = [
+
+        { name: "HTML Basics", description: "Complete HTML structure practice", completed: false },
+
+        { name: "CSS Styling", description: "Design a responsive layout", completed: false },
+
+        { name: "JavaScript Fundamentals", description: "Practice DOM manipulation", completed: false },
+
+        { name: "Mini Project", description: "Build simple registration form", completed: false },
+
+        { name: "Git Practice", description: "Learn version control basics", completed: false },
+
+        { name: "Final Review", description: "Revise all concepts", completed: false }
+
+    ];
+
+    function showSection(sectionId) {
+
+        document.querySelectorAll("section").forEach(section => {
+
+            section.classList.remove("active");
+
+        });
+
+        document.getElementById(sectionId).classList.add("active");
+
+    }
+
+    function renderActivities() {
+
+        const container = document.getElementById("activityContainer");
+
+        container.innerHTML = "";
+
+        activities.forEach((activity, index) => {
+
+            const div = document.createElement("div");
+
+            div.classList.add("activity-card");
+
+            if (activity.completed) {
+
+                div.classList.add("completed");
+
+            }
+
+            div.innerHTML = `
+
+                <h3>${activity.name}</h3>
+
+                <p>${activity.description}</p>
+
+                <p>Status: <strong>${activity.completed ? "Completed" : "Pending"}</strong></p>
+
+                ${!activity.completed ? `<button class="complete-btn" onclick="markCompleted(${index})">Mark as Completed</button>` : ""}
+
+            `;
+
+            container.appendChild(div);
+
+        });
+
+        updateProgress();
+
+    }
+
+    function markCompleted(index) {
+
+        activities[index].completed = true;
+
+        renderActivities();
+
+    }
+
+    function updateProgress() {
+
+        const completedCount = activities.filter(a => a.completed).length;
+
+        document.getElementById("progressText").innerText =
+
+            `${completedCount} out of ${activities.length} activities completed`;
+
+    }
+
+    renderActivities();
+
+</script>
+
+</body>
+
+</html>
